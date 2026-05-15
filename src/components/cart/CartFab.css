@@ -1,0 +1,42 @@
+.cart-fab {
+  position: fixed;
+  bottom: calc(64px + 24px + env(safe-area-inset-bottom));
+  right: 24px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background-color: var(--color-gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 24px rgba(212, 175, 55, 0.4);
+  z-index: 95;
+  transition: transform 200ms ease;
+}
+
+.cart-fab:hover {
+  transform: scale(1.05);
+}
+
+@media (min-width: 768px) {
+  .cart-fab {
+    bottom: 24px;
+  }
+}
+
+.cart-badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 20px;
+  height: 20px;
+  background-color: var(--color-terracotta);
+  border-radius: 50%;
+  color: white;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

@@ -1,0 +1,146 @@
+:root {
+  --color-base: #0D0A06;
+  --color-card: #1A1208;
+  --color-gold: #D4AF37;
+  --color-terracotta: #C9603A;
+  --color-parchment: #F0EDE6;
+  --color-ivory: #FAF6EE;
+  --color-jungle: #2E7D59;
+  --color-gold-muted: #9E7C2A;
+
+  --font-serif: 'Cormorant Garamond', serif;
+  --font-sans: 'Inter', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-family: var(--font-sans);
+  background-color: var(--color-base);
+  color: var(--color-parchment);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif);
+  color: var(--color-ivory);
+  font-weight: 600;
+  margin: 0;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  color: inherit;
+}
+
+input, textarea, select {
+  font-family: inherit;
+  color: inherit;
+}
+
+/* Base Utility Classes for Typography */
+.font-serif { font-family: var(--font-serif); }
+.font-sans { font-family: var(--font-sans); }
+
+/* Global Scroll Reveal Animation Class */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 600ms cubic-bezier(0.16, 1, 0.3, 1), transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Page Transition (on mount) */
+.page-enter {
+  animation: pageFadeIn 300ms ease-in-out forwards;
+}
+
+@keyframes pageFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Spring scale animation for buttons */
+@keyframes springScale {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+.animate-spring {
+  animation: springScale 300ms cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+/* Cart badge scale */
+@keyframes badgeScale {
+  0% { transform: scale(0.7); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+.animate-badge {
+  animation: badgeScale 250ms cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+/* Pulse animation for scroll indicator / ready state */
+@keyframes pulseReady {
+  0% { box-shadow: 0 0 0 0 rgba(46,125,89,0.5); }
+  70% { box-shadow: 0 0 0 12px rgba(46,125,89,0); }
+  100% { box-shadow: 0 0 0 0 rgba(46,125,89,0); }
+}
+
+.animate-pulse-ready {
+  animation: pulseReady 1.5s infinite;
+}
+
+/* Loading Screen Animation */
+@keyframes lineGrow {
+  from { width: 0; }
+  to { width: 64px; }
+}
+
+.loading-line {
+  height: 1px;
+  background-color: var(--color-gold);
+  width: 0;
+  animation: lineGrow 600ms ease-in-out forwards;
+  animation-delay: 200ms;
+}
+
+/* Scrollbar styling for dark theme */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-base);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-card);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-gold-muted);
+}
