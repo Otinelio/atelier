@@ -2,6 +2,9 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { UtensilsCrossed, Music, Flame, MessageCircle } from 'lucide-react';
 import { useRestaurantData } from '../../hooks/useRestaurantData';
+import acceuilImage from '../../assets/images/acceuil.jpg';
+import acceuil1Image from '../../assets/images/acceuil1.jpg';
+import acceuil2Image from '../../assets/images/acceuil2.jpg';
 import './Home.css';
 
 export function Home() {
@@ -54,7 +57,7 @@ export function Home() {
       {/* Hero Section */}
       <section className="hero-section">
         <div className="hero-bg">
-          <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=1600&q=80" alt="Restaurant Ambiance" />
+          <img src={acceuilImage} alt="Restaurant Ambiance" />
           <div className="hero-overlay"></div>
         </div>
         
@@ -85,8 +88,8 @@ export function Home() {
             </p>
           </div>
           <div className="univers-images">
-            <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800&q=80" alt="Atelier Restaurant" className="img-1 reveal" />
-            <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=800&q=80" alt="L'Uzine Lounge" className="img-2 reveal" />
+            <img src={acceuil1Image} alt="Atelier Restaurant" className="img-1 reveal" />
+            <img src={acceuil2Image} alt="L'Uzine Lounge" className="img-2 reveal" />
           </div>
         </div>
       </section>
